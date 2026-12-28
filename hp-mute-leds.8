@@ -1,0 +1,47 @@
+.Dd December 28, 2026
+.Dt HP-MUTE-LEDS 8
+.Os
+.Sh NAME
+.Nm hp-mute-leds
+.Nd mute LEDs for the HP Envy x360 14-fa0xxx
+.Sh SYNOPSIS
+.Nm
+.Cm status
+.Nm
+.Cm on | off
+.Op Cm speaker | mic
+.Nm
+.Cm watch
+.Nm
+.Cm daemon
+.Op Fl u Ar user
+.Sh DESCRIPTION
+.Nm
+controls the speaker and microphone mute LEDs.
+The commands are:
+.Bl -tag -width Ds
+.It Cm status
+Show whether each LED is lit.
+.It Cm on | off Op Cm speaker | mic
+Set one LED, or both.
+A running daemon overrides this at the next mute change.
+.It Cm watch
+Print mute changes of the default sink and source without touching the LEDs.
+Does not need root.
+.It Cm daemon Op Fl u Ar user
+Light each LED while the default sink or source is muted in
+.Ar user Ns 's
+PipeWire or PulseAudio session.
+Without
+.Fl u ,
+follow whoever is logged in.
+.El
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa /etc/sv/hp-mute-leds/conf
+Optional.
+Set
+.Ev OPTS
+to pass options to the daemon, for example
+.Ql OPTS="-u alice" .
+.El

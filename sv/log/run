@@ -1,0 +1,2 @@
+#!/bin/sh
+exec vlogger -t hp-mute-leds -p daemon
